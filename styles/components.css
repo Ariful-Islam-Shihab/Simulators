@@ -1,0 +1,948 @@
+/* ==========================================================================
+   RouteLab — Beginner-Friendly Interactive Components & Floating Editors
+   ========================================================================== */
+
+/* ---- Buttons & Inputs ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms var(--ease);
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--orange-400);
+  background: var(--orange-50);
+  color: var(--orange-800);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+  border-color: var(--orange-600);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.24);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--orange-600), var(--orange-700));
+  border-color: var(--orange-700);
+  color: #fff;
+}
+
+.btn-soft {
+  background: var(--orange-50);
+  border-color: var(--orange-200);
+  color: var(--orange-800);
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: var(--orange-100);
+  border-color: var(--orange-400);
+}
+
+.btn-active {
+  background: var(--orange-600) !important;
+  border-color: var(--orange-600) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  border-color: #FECACA;
+  color: var(--danger-ink);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #FEE2E2;
+  border-color: var(--danger-border);
+}
+
+.btn-icon {
+  padding: 7px;
+  min-width: 34px;
+  min-height: 34px;
+}
+
+.select-pill {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-pill:hover,
+.select-pill:focus {
+  border-color: var(--orange-500);
+}
+
+.input-field {
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--orange-500);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
+}
+
+.timeline-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--orange-100);
+  outline: none;
+  cursor: pointer;
+}
+
+.timeline-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--orange-600);
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.42);
+  cursor: pointer;
+}
+
+/* ---- Floating Inline Popover Right Over Clicked Link or Router ---- */
+.canvas-popover {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 210px;
+  padding: 11px 13px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--orange-400);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+  z-index: 25;
+}
+
+.canvas-popover.open {
+  display: flex;
+}
+
+.popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange-800);
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--orange-50);
+  color: var(--orange-800);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.stepper-btn:hover {
+  background: var(--orange-200);
+}
+
+/* ---- Beginner-Friendly Spotlight & Cards ---- */
+.spotlight-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--orange-300);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: visible;
+}
+
+.spotlight-card.is-done {
+  border-color: var(--win-border);
+}
+
+.spotlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #FFF5E8 0%, #FFEDD5 100%);
+  border-bottom: 1px solid var(--orange-200);
+  border-radius: 13px 13px 0 0;
+}
+
+.spotlight-card.is-done .spotlight-top {
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border-bottom-color: #A7F3D0;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--orange-600);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.spotlight-card.is-done .step-badge {
+  background: #059669;
+}
+
+.spotlight-body {
+  padding: 16px;
+}
+
+.spotlight-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.spotlight-explain {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Clean Section Card (never clips!) */
+.panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  background: #FFFBF5;
+  border-bottom: 1px solid var(--border-hairline);
+  border-radius: 14px 14px 0 0;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.panel-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.panel-body {
+  padding: 14px 16px;
+}
+
+/* Router / Destination Selector Pills */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 140ms var(--ease);
+}
+
+.pill-btn:hover {
+  border-color: var(--orange-400);
+  background: var(--orange-50);
+  color: var(--orange-800);
+}
+
+.pill-btn.active {
+  background: var(--orange-600);
+  border-color: var(--orange-600);
+  color: #fff;
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange-500);
+}
+
+.pill-btn.active .pill-dot {
+  background: #FEF08A;
+}
+
+/* ---- Beginner Visual Equation Box (Link-State & Distance Vector) ---- */
+.calc-box {
+  background: #FFFBF6;
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+
+.calc-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calc-side {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.calc-side.is-winner {
+  border-color: var(--win-border);
+  background: var(--win-bg);
+}
+
+.calc-side-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.calc-side-math {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.verdict-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.verdict-bar.is-improved {
+  background: var(--orange-600);
+  color: #fff;
+}
+
+.verdict-bar.is-win {
+  background: #059669;
+  color: #fff;
+}
+
+/* Color Chips for Numbers in Equations */
+.num-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.num-link {
+  background: var(--cost-bg);
+  color: var(--cost-ink);
+  border: 1px solid #FCD34D;
+}
+
+.num-settled {
+  background: var(--orange-600);
+  color: #fff;
+}
+
+.num-old {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-soft);
+}
+
+.num-nbr {
+  background: var(--prov-color, var(--orange-600));
+  color: #fff;
+}
+
+/* ---- Distance Vector: Color-Coded Neighbor Tables + Provenance Rows ---- */
+.nbr-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.nbr-card {
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--prov-color);
+  background: var(--bg-surface);
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), opacity 150ms var(--ease);
+}
+
+.nbr-card.is-lit {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--prov-color) 22%, transparent);
+}
+
+.nbr-card.is-dimmed {
+  opacity: 0.42;
+}
+
+.nbr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: var(--prov-bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--prov-color) 25%, transparent);
+  border-radius: 8px 8px 0 0;
+}
+
+.nbr-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--prov-color);
+}
+
+.nbr-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--prov-color);
+}
+
+.nbr-rows {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 8px;
+}
+
+.nbr-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #FFFBF6;
+  border: 1.5px solid transparent;
+  transition: all 140ms var(--ease);
+}
+
+.nbr-cell.is-source-lit {
+  background: var(--prov-color);
+  color: #fff;
+  font-weight: 800;
+  transform: scale(1.06);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--prov-color) 42%, transparent);
+}
+
+/* Candidate Option Rows inside the DV Minimum Calculation */
+.dv-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dv-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 2px solid color-mix(in srgb, var(--prov-color) 40%, #fff);
+  background: var(--prov-bg);
+  cursor: pointer;
+  transition: all 150ms var(--ease);
+}
+
+.dv-option-row:hover {
+  border-color: var(--prov-color);
+  transform: translateX(3px);
+}
+
+.dv-option-row.is-winner {
+  background: var(--win-bg);
+  border-color: var(--win-border);
+}
+
+.dv-option-math {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.winner-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #10B981;
+  color: #fff;
+}
+
+/* ---- Dijkstra Priority Candidate Chips ---- */
+.cand-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 150ms var(--ease);
+}
+
+.cand-chip:hover {
+  border-color: var(--orange-500);
+  background: var(--orange-50);
+}
+
+.cand-chip.is-winner {
+  border-color: var(--win-border);
+  background: var(--win-bg);
+  color: var(--win-ink);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+/* ---- Clean Readable Tables ---- */
+.table-scroll-x {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.clean-table th {
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: #FFF7EE;
+  border-bottom: 1.5px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.clean-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #F7E8D8;
+  white-space: nowrap;
+}
+
+.clean-table tr:last-child td {
+  border-bottom: none;
+}
+
+.clean-table tr.row-focus td {
+  background: #FFF4E5;
+}
+
+.clean-table tr.row-clickable {
+  cursor: pointer;
+}
+
+.clean-table tr.row-clickable:hover td {
+  background: #FFF7ED;
+}
+
+.cell-updated {
+  background: #FFEDD5 !important;
+  color: var(--orange-900) !important;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--orange-500);
+}
+
+.cell-locked {
+  background: #ECFDF5 !important;
+  color: var(--win-ink) !important;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--win-border);
+}
+
+.cell-done {
+  color: var(--ink-faint);
+  background: #FCF9F5;
+}
+
+.old-strike {
+  text-decoration: line-through;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-right: 5px;
+}
+
+/* Settled Set Strip */
+.visited-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.set-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-weight: 800;
+  background: var(--orange-100);
+  color: var(--orange-900);
+  border: 1px solid var(--orange-300);
+}
+
+.set-badge.is-newest {
+  background: var(--orange-600);
+  color: #fff;
+  border-color: var(--orange-700);
+}
+
+/* All Routers Compact Grid */
+.all-routers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 12px;
+}
+
+/* ---- Network Editor Modal (Simple Form Alternative to Canvas) ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 25, 13, 0.42);
+  backdrop-filter: blur(4px);
+  display: none;
+  place-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: grid;
+}
+
+.modal-card {
+  width: min(560px, 100%);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 22px 54px rgba(42, 25, 13, 0.25);
+  overflow: hidden;
+}
+
+.modal-scroll {
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.editor-form-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.editor-link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: #FFFBF6;
+}
+
+/* ==========================================================================
+   SVG GRAPH STYLING
+   ========================================================================== */
+
+.graph-edge-line {
+  stroke: #D8B596;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+
+.graph-edge-line.is-spt {
+  stroke: var(--orange-500);
+  stroke-width: 4.2;
+}
+
+.graph-edge-line.is-active {
+  stroke: var(--edge-color, var(--orange-600));
+  stroke-width: 5.5;
+  filter: drop-shadow(0 0 6px var(--edge-color, rgba(234, 88, 12, 0.5)));
+}
+
+.graph-edge-line.is-pulse {
+  stroke: var(--orange-600);
+  stroke-width: 5;
+  stroke-dasharray: 8 5;
+  animation: dashFlow 0.7s linear infinite;
+}
+
+.graph-edge-hit {
+  stroke: transparent;
+  stroke-width: 22;
+  cursor: pointer;
+}
+
+.edge-pill {
+  cursor: pointer;
+}
+
+.edge-pill-rect {
+  fill: #FFFFFF;
+  stroke: #E4C09B;
+  stroke-width: 1.8;
+  transition: all 140ms ease;
+}
+
+.edge-pill:hover .edge-pill-rect {
+  fill: #FFF4E5;
+  stroke: var(--orange-600);
+  stroke-width: 2.4;
+}
+
+.edge-pill.is-active .edge-pill-rect {
+  fill: var(--cost-bg);
+  stroke: var(--cost-border);
+  stroke-width: 2.5;
+}
+
+.edge-pill-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--ink-primary);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.graph-node {
+  cursor: grab;
+}
+
+.graph-node:active {
+  cursor: grabbing;
+}
+
+.node-halo {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  transition: all 180ms ease;
+}
+
+.graph-node.is-focused .node-halo {
+  fill: rgba(249, 115, 22, 0.16);
+  stroke: var(--orange-500);
+  stroke-dasharray: 4 3;
+}
+
+.graph-node.is-prov .node-halo {
+  fill: color-mix(in srgb, var(--node-color, #EA580C) 20%, transparent);
+  stroke: var(--node-color, #EA580C);
+  stroke-width: 3.5;
+}
+
+.node-body {
+  fill: #FFFFFF;
+  stroke: var(--orange-500);
+  stroke-width: 3;
+  filter: drop-shadow(0 3px 8px rgba(154, 52, 18, 0.14));
+  transition: all 160ms ease;
+}
+
+.graph-node:hover .node-body {
+  stroke: var(--orange-600);
+  stroke-width: 3.6;
+}
+
+.graph-node.is-source .node-body {
+  fill: var(--orange-600);
+  stroke: var(--orange-800);
+}
+
+.graph-node.is-settled .node-body {
+  fill: var(--orange-500);
+  stroke: var(--orange-700);
+}
+
+.graph-node.is-current-w .node-body {
+  fill: #10B981;
+  stroke: #047857;
+}
+
+.graph-node.is-frontier .node-body {
+  fill: #FEF3C7;
+  stroke: #D97706;
+  stroke-dasharray: 4 2;
+}
+
+.node-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  fill: var(--ink-primary);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.graph-node.is-source .node-label,
+.graph-node.is-settled .node-label,
+.graph-node.is-current-w .node-label {
+  fill: #FFFFFF;
+}
+
+.node-dist-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  fill: var(--orange-900);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.packet-orb {
+  filter: drop-shadow(0 2px 6px rgba(234, 88, 12, 0.45));
+  pointer-events: none;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.empty-hint {
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13px;
+  background: #FFFBF6;
+  border: 1.5px dashed var(--border-soft);
+  border-radius: var(--radius-sm);
+}

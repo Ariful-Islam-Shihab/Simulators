@@ -1,0 +1,105 @@
+/* ==========================================================================
+   RouteLab — Warm Sunlit Light-Orange Design System (Beginner-Friendly)
+   ========================================================================== */
+
+:root {
+  /* Light-Orange & Sunlit Ivory Surfaces */
+  --bg-page: #FFF9F2;
+  --bg-subtle: #FFF2E2;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #FFEDD5;
+  --bg-tint-soft: #FFF6EB;
+
+  /* Orange Accent Scale */
+  --orange-50: #FFF7ED;
+  --orange-100: #FFEDD5;
+  --orange-200: #FED7AA;
+  --orange-300: #FDBA74;
+  --orange-400: #FB923C;
+  --orange-500: #F97316;
+  --orange-600: #EA580C;
+  --orange-700: #C2410C;
+  --orange-800: #9A3412;
+  --orange-900: #7C2D12;
+
+  /* Warm Readable Inks */
+  --ink-primary: #2A190D;
+  --ink-secondary: #5E402B;
+  --ink-muted: #8C6A52;
+  --ink-faint: #B79882;
+
+  /* Soft Warm Borders */
+  --border-hairline: #F3DEC8;
+  --border-soft: #E8C9AA;
+  --border-strong: #D9A87B;
+
+  /* Semantic Highlight Colors */
+  --win-bg: #ECFDF5;
+  --win-border: #10B981;
+  --win-ink: #065F46;
+
+  --cost-bg: #FEF3C7;
+  --cost-border: #F59E0B;
+  --cost-ink: #92400E;
+
+  --danger-bg: #FEF2F2;
+  --danger-border: #EF4444;
+  --danger-ink: #B91C1C;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-xs: 7px;
+  --radius-sm: 10px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(124, 45, 18, 0.05);
+  --shadow-sm: 0 3px 10px rgba(154, 52, 18, 0.07);
+  --shadow-md: 0 10px 28px rgba(154, 52, 18, 0.11);
+  --shadow-pop: 0 12px 32px rgba(42, 25, 13, 0.18);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Warm visible scrollbar so users always know the panel scrolls */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF4E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #E4BD97;
+  border-radius: 99px;
+  border: 2px solid #FFF4E8;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--orange-500);
+}
